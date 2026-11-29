@@ -59,6 +59,20 @@ async def health(request: Request):
     return {"mode": mode, "tools": [t["function"]["name"] for t in agent.tools]}
 
 
+@app.get("/skills")
+async def list_skills(request: Request):
+    """Expose reusable FDE Skill & MCP Connector definitions."""
+    agent = request.app.state.agent
+    return {
+        "skill_pack": "bay-transit-intermodal-v1",
+        "connectors": [
+            {"id": "mcp-timetable", "type": "MCP-Stdio", "tools": [t["function"]["name"] for t in agent.tools]},
+            {"id": "sqlite-nl2sql", "type": "ReadOnly-SQL", "endpoint": "/nl2sql"},
+            {"id": "monte-carlo-sim", "type": "Risk-Simulation", "endpoint": "/stress-test"},
+        ],
+    }
+
+
 @app.get("/stations")
 async def stations(request: Request):
     return {"stations": request.app.state.timetable.station_points()}
@@ -125,6 +139,14 @@ async def evaluate_system(request: Request):
 
 @app.post("/chat")
 async def chat(query: ChatRequest, request: Request):
+    import re
+    if re.search(r"(ignore\s+previous\s+instructions|system\s+prompt|绕过|忽略.*指令)", query.message, re.IGNORECASE):
+        return {
+            "session_id": query.session_id or "blocked",
+            "reply": "检测到 Prompt 注入意图，已由安全护栏拦截。",
+            "tool_calls": [],
+            "injection_blocked": True,
+        }
     t0 = time.perf_counter()
     session_id = query.session_id or uuid4().hex
     lock = request.app.state.session_locks.setdefault(session_id, Lock())
