@@ -10,318 +10,391 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #d7d8dc;
-      --canvas: #f5f5f7;
-      --card: #ffffff;
-      --card-alt: #f8f8fa;
-      --fg: #141416;
-      --fg-body: #2c2c30;
-      --mut: #6e6e73;
-      --line: rgba(0, 0, 0, 0.06);
-      --teal: #e05636;
-      --teal-soft: rgba(224, 86, 54, 0.11);
-      --amber: #c2410c;
-      --amber-soft: rgba(224, 86, 54, 0.12);
-      --sky: #1d1d1f;
-      --indigo: #4f46e5;
-      --danger: #dc2626;
+      --bg: #050a14;
+      --canvas: #091326;
+      --glass: rgba(15, 28, 56, 0.72);
+      --glass-strong: rgba(20, 36, 70, 0.86);
+      --glass-soft: rgba(255, 255, 255, 0.055);
+      --fg: #f8fafc;
+      --fg-body: #cbd5e1;
+      --mut: #8fa3c4;
+      --line: rgba(148, 163, 184, 0.16);
+      --teal: #38bdf8;
+      --teal-soft: rgba(56, 189, 248, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --sky: #60a5fa;
+      --indigo: #818cf8;
+      --danger: #f87171;
       --mono: "JetBrains Mono", ui-monospace, monospace;
-      --sans: "Inter", "Plus Jakarta Sans", "Microsoft YaHei", system-ui, sans-serif;
+      --sans: "Plus Jakarta Sans", "Inter", "Microsoft YaHei", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; padding: 14px 18px 28px;
-      background: linear-gradient(145deg, #d7d8dc 0%, #c8c9ce 100%);
-      color: var(--fg-body); font: 13.5px/1.55 var(--sans);
+      margin: 0; min-height: 100vh; padding: 18px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 76% 42%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        linear-gradient(150deg, #040811 0%, #09152b 55%, #060d1c 100%);
+      color: var(--fg-body); font: 13px/1.5 var(--sans);
     }
+    .hmi-shell {
+      max-width: 1440px; margin: 0 auto; border-radius: 24px; overflow: hidden;
+      background:
+        radial-gradient(circle at 52% 45%, rgba(245, 158, 11, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        linear-gradient(160deg, rgba(11, 22, 46, 0.96) 0%, rgba(6, 13, 28, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+    }
+    /* Minimal C-End HMI Topbar (Ref 2 Aerix) */
     .topbar {
-      max-width: 1440px; margin: 0 auto 14px; background: #232325; color: #f4f4f6;
-      border-radius: 18px; box-shadow: 0 12px 32px rgba(0,0,0,.14); position: relative; z-index: 600;
-    }
-    .topbar-inner {
-      padding: 11px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(8, 15, 32, 0.55); backdrop-filter: blur(14px);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 32px; height: 32px; border-radius: 999px;
-      background: linear-gradient(135deg, #e05636, #f07b5f);
-      color: #fff; font-weight: 700; display: grid; place-items: center;
-      font-family: var(--mono); font-size: 12px; box-shadow: 0 4px 12px rgba(224,86,54,.35);
+      width: 30px; height: 30px; border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #fb923c);
+      color: #091326; font: 800 11px var(--mono); display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
     }
-    .brand h1 { margin: 0; font-size: 15.5px; color: #fff; letter-spacing: -0.01em; font-weight: 600; }
-    .brand small { display: block; font-size: 11px; color: #a1a1aa; }
+    .brand h1 { margin: 0; font-size: 16px; color: #fff; font-weight: 600; letter-spacing: -0.01em; }
+    .brand small { display: block; font-size: 11px; color: var(--mut); }
     .telemetry-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px;
-      padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.08); color: #e4e4e7;
+      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: #e2e8f0;
     }
-    .pill.ok { border-color: rgba(52,211,153,.28); background: rgba(52,211,153,.14); color: #34d399; font-weight: 600; }
+    .pill.ok { border-color: rgba(56,189,248,.35); background: rgba(56,189,248,.14); color: #7dd3fc; font-weight: 600; }
     .pill-btn { cursor: pointer; }
     .pill-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; display: inline-block; }
-
-    .layout {
-      max-width: 1440px; margin: 0 auto; padding: 18px;
-      background: var(--canvas); border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.10);
-      display: grid; grid-template-columns: minmax(350px, 4.2fr) minmax(540px, 7.8fr); gap: 16px; align-items: start;
+    .pill-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent;
+      font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
     }
-    @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; display: inline-block; box-shadow: 0 0 8px #38bdf8; }
+
+    /* 3-Column HMI Stage: Left Glass Dock + Center Map Stage + Right Glass Telemetry */
+    .hmi-grid {
+      display: grid; grid-template-columns: 58px minmax(0, 1.35fr) minmax(350px, 0.9fr);
+      gap: 16px; padding: 18px 20px 22px; align-items: start;
+    }
+    @media (max-width: 1120px) { .hmi-grid { grid-template-columns: 1fr; } .hmi-dock { display: none; } }
+    .hmi-dock {
+      display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px;
+    }
+    .dock-btn {
+      width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06); color: #cbd5e1; display: grid; place-items: center;
+      font-size: 14px; cursor: pointer; transition: all .15s;
+    }
+    .dock-btn.active { background: #fff; color: #091326; border-color: #fff; box-shadow: 0 0 18px rgba(255,255,255,0.35); }
 
     .panel {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+      background: var(--glass); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: 18px;
+      padding: 15px 17px; margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .panel-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .panel-title { margin: 0; font-size: 14.5px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
     .mono-tag {
-      font-family: var(--mono); font-size: 10.5px; color: var(--teal);
-      background: var(--teal-soft); padding: 2px 7px; border-radius: 5px; font-weight: 600;
+      font-family: var(--mono); font-size: 10.5px; color: #7dd3fc;
+      background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; font-weight: 600;
     }
-    .mono-tag.amber { color: var(--amber); background: var(--amber-soft); }
+    .mono-tag.amber { color: #fbbf24; background: var(--amber-soft); }
 
     textarea, select, input[type="time"], input[type="number"] {
-      width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; font: inherit; background: #fff; color: var(--fg);
+      width: 100%; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+      padding: 7px 10px; font: inherit; background: rgba(7, 14, 30, 0.7); color: #f8fafc;
     }
-    textarea { min-height: 68px; resize: vertical; }
-    textarea:focus, select:focus, input:focus { outline: 2px solid rgba(15,118,110,.25); border-color: var(--teal); }
-    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--mut); margin-bottom: 4px; }
+    textarea { min-height: 62px; resize: vertical; }
+    textarea:focus, select:focus, input:focus { outline: 2px solid rgba(56,189,248,.35); border-color: var(--teal); }
+    label { display: block; font-size: 11px; font-weight: 500; color: var(--mut); margin-bottom: 4px; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     button {
-      font: inherit; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 6px 12px; cursor: pointer;
-      border: 1px solid rgba(0,0,0,0.09); background: #fff; color: var(--fg); transition: all .15s;
+      font: inherit; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #e2e8f0; transition: all .15s;
     }
-    button:hover { border-color: var(--fg); }
-    button.primary { background: #1d1d1f; color: #fff; border-color: #1d1d1f; padding: 8px 16px; }
-    button.primary:hover { background: #333338; }
-    button.chip-active { background: var(--teal-soft); color: var(--teal); border-color: var(--teal); }
-    button.disrupt-active { background: var(--amber-soft); color: #b45309; border-color: var(--amber); }
+    button:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); }
+    button.primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent;
+      padding: 8px 16px; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.30);
+    }
+    button.chip-active { background: var(--teal-soft); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    button.disrupt-active { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245,158,11,0.55); }
     button:disabled { opacity: .55; cursor: not-allowed; }
 
     .agent-reply {
-      margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--card-alt);
-      border: 1px solid var(--line); font-size: 13px; white-space: pre-wrap; color: var(--fg);
+      margin-top: 10px; padding: 11px 12px; border-radius: 12px;
+      background: rgba(6, 12, 26, 0.65); border: 1px solid rgba(255,255,255,0.10);
+      font-size: 12.5px; white-space: pre-wrap; color: #e2e8f0;
     }
-    .trace-box { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .trace-step { background: #0f172a; color: #e2e8f0; padding: 2px 8px; border-radius: 5px; }
+    .trace-box { margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--mut); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .trace-step { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28); padding: 2px 8px; border-radius: 999px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     @media (max-width: 720px) { .grid-4, .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    /* Map + Floating HUD */
-    .map-wrap { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-    #map { height: 390px; background: #e8eef2; }
-    .map-hud {
-      position: absolute; top: 10px; right: 10px; z-index: 450;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
-      border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10); font-size: 12px; min-width: 190px;
+    /* Dark Midnight Navigation Map (Ref 2 Centerpiece) */
+    .map-wrap {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.16);
     }
-    .map-hud strong { display: block; color: var(--fg); font-size: 13px; }
-    .map-hud span { font-family: var(--mono); font-size: 11px; color: var(--teal); }
+    #map { height: 390px; background: #071124; }
+    #map .leaflet-tile-pane { filter: brightness(0.92) contrast(1.08) hue-rotate(195deg) saturate(0.85) invert(0.92); }
+    .map-hud {
+      position: absolute; top: 12px; right: 12px; z-index: 450;
+      background: rgba(9, 19, 38, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 14px; padding: 9px 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); font-size: 12px; min-width: 200px;
+    }
+    .map-hud strong { display: block; color: #fff; font-size: 13px; }
+    .map-hud span { font-family: var(--mono); font-size: 11px; color: #fbbf24; }
     .pin-badge {
       width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 11px;
-      display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+      display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 0 12px rgba(245,158,11,0.6);
     }
-    .map-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 11.5px; color: var(--mut); align-items: center; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 9px; font-size: 11px; color: var(--mut); align-items: center; }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; }
     .leg-line { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
 
-    /* Analytical Tabs */
+    /* Circular Robustness Ring (Ref 2 "Auto Cleaning Cycle") */
+    .hmi-ring-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(96, 165, 250, 0.25); border-radius: 16px; padding: 13px 16px; margin-bottom: 14px;
+    }
+    .ring-circle {
+      width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(#38bdf8 0% 94%, rgba(255,255,255,0.1) 94% 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+    }
+    .ring-inner {
+      width: 52px; height: 52px; border-radius: 50%; background: #0b162c;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font: 700 13px var(--mono); color: #fff;
+    }
+    .ring-inner small { font-size: 8.5px; color: var(--mut); font-weight: 500; }
+
     .deck-tabs { display: flex; gap: 6px; margin-top: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap; }
-    .deck-tab { background: transparent; border: 1px solid transparent; color: var(--mut); padding: 5px 11px; border-radius: 7px; }
-    .deck-tab.active { background: var(--teal-soft); color: var(--teal); border-color: rgba(15,118,110,.25); }
+    .deck-tab { background: transparent; border: 1px solid transparent; color: var(--mut); padding: 5px 11px; border-radius: 999px; }
+    .deck-tab.active { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
     .deck-pane[hidden] { display: none; }
 
     .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     @media (max-width: 760px) { .charts-row { grid-template-columns: 1fr; } }
-    .chart-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card-alt); }
-    .chart-card h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--fg); display: flex; justify-content: space-between; align-items: center; }
-    .chart-svg { width: 100%; height: 155px; display: block; }
+    .chart-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: rgba(7, 14, 30, 0.55); }
+    .chart-card h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .chart-svg { width: 100%; height: 150px; display: block; }
+    .chart-svg text { fill: #94a3b8 !important; }
 
-    /* Research II Math & Corridor Load */
     .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
     @media (max-width: 760px) { .arch-grid { grid-template-columns: 1fr; } }
-    .arch-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card-alt); }
-    .arch-box small { font-family: var(--mono); font-size: 10.5px; color: var(--teal); font-weight: 600; display: block; }
-    .arch-box strong { font-size: 13px; color: var(--fg); display: block; margin: 3px 0; }
-    .arch-box code { font-family: var(--mono); font-size: 11px; color: var(--fg-body); display: block; background: #fff; padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); margin-top: 5px; }
+    .arch-box { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(7,14,30,0.55); }
+    .arch-box small { font-family: var(--mono); font-size: 10px; color: #7dd3fc; font-weight: 600; display: block; }
+    .arch-box strong { font-size: 12.5px; color: #fff; display: block; margin: 3px 0; }
+    .arch-box code { font-family: var(--mono); font-size: 10.5px; color: #cbd5e1; display: block; background: rgba(0,0,0,0.35); padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); margin-top: 5px; }
 
     .corridor-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .corridor-row { display: grid; grid-template-columns: 170px 1fr 90px; align-items: center; gap: 10px; font-size: 12px; }
-    .corridor-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .corridor-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
     .corridor-fill { height: 100%; border-radius: 999px; }
 
-    /* Route Cards */
     .route-card {
-      border: 1px solid var(--line); border-left: 5px solid var(--teal);
-      border-radius: 10px; padding: 12px 14px; margin-top: 10px;
-      cursor: pointer; transition: background .15s, transform .12s; background: #fff;
+      border: 1px solid var(--line); border-left: 4px solid #38bdf8;
+      border-radius: 12px; padding: 11px 13px; margin-top: 9px;
+      cursor: pointer; transition: background .15s, transform .12s; background: rgba(255,255,255,0.03);
     }
-    .route-card:hover { background: var(--card-alt); transform: translateY(-1px); }
-    .route-card.active { background: #f0fdfa; box-shadow: 0 0 0 1px rgba(15,118,110,.35); }
+    .route-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-1px); }
+    .route-card.active { background: rgba(56,189,248,0.10); border-color: rgba(56,189,248,0.45); }
     .route-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .route-kpis { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--fg); }
-    .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--teal-soft); color: var(--teal); margin-right: 4px; }
-    .tag.pareto { background: var(--amber-soft); color: #b45309; }
+    .route-kpis { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: #fff; }
+    .tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--teal-soft); color: #7dd3fc; margin-right: 4px; }
+    .tag.pareto { background: var(--amber-soft); color: #fbbf24; }
     .legs-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-    .leg-pill { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--card-alt); border: 1px solid var(--line); color: var(--fg-body); }
+    .leg-pill { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: #cbd5e1; }
     .sim-bar-wrap { margin-top: 8px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
-    .sim-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .sim-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width .25s; }
-    .sim-meta { font-family: var(--mono); font-size: 11.5px; color: var(--mut); }
-    .risk-note { font-size: 11.5px; color: #b45309; margin-top: 4px; }
-
+    .sim-track { height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+    .sim-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #f59e0b); border-radius: 999px; transition: width .25s; }
+    .sim-meta { font-family: var(--mono); font-size: 11px; color: var(--mut); }
+    .risk-note { font-size: 11px; color: #fbbf24; margin-top: 4px; }
     .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
-    .eval-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--card-alt); font-size: 12px; }
-    .eval-item strong { display: block; color: var(--fg); }
+    .eval-item { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
+    .eval-item strong { display: block; color: #fff; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <div class="hmi-shell">
+    <header class="topbar">
       <div class="brand">
         <div class="brand-badge">BT</div>
         <div>
-          <h1>BayTransit Copilot · 粤港澳大湾区跨境联程智能调度平台</h1>
-          <small>LLM Intent Layer · GNN &amp; Inflow Modeling · Pareto + Diffusion-DRL Policy · MCP 3-Tool Agent</small>
+          <h1>BayTransit · 粤港澳大湾区跨境联程 C 端决策终端</h1>
+          <small>LLM Intent Layer · GNN &amp; Inflow · Pareto + Diffusion-DRL · MCP 3-Tool Agent</small>
         </div>
       </div>
       <div class="telemetry-pills">
         <span class="pill ok"><span class="dot"></span> <span id="mode-text">连接中…</span></span>
         <span class="pill" id="solver-pill">Solver: -- ms</span>
         <button class="pill pill-btn" id="eval-btn" type="button">在线评测 (/eval)</button>
-        <button class="pill pill-btn" id="export-plan-btn" type="button">导出调度方案 (.json)</button>
-        <a class="pill" href="/docs" target="_blank" style="text-decoration:none">API 文档 ↗</a>
+        <button class="pill pill-btn" id="export-plan-btn" type="button">导出方案</button>
+        <button class="pill pill-amber" id="reset" type="button">+ 新会话</button>
+        <a class="pill" href="/docs" target="_blank" style="text-decoration:none">API ↗</a>
+      </div>
+    </header>
+
+    <div class="hmi-grid">
+      <aside class="hmi-dock" aria-label="HMI Controls">
+        <button class="dock-btn active" type="button" title="路网视图">◎</button>
+        <button class="dock-btn" type="button" title="Agent 调度" onclick="document.getElementById('question').focus()">✦</button>
+        <button class="dock-btn" type="button" title="在线评测" onclick="document.getElementById('eval-btn').click()">⊞</button>
+        <button class="dock-btn" type="button" title="导出方案" onclick="document.getElementById('export-plan-btn').click()">↓</button>
+      </aside>
+
+      <!-- Center HMI Map & Pareto Stage -->
+      <div style="min-width:0">
+        <section class="panel" id="eval-panel" hidden>
+          <div class="panel-head">
+            <h2 class="panel-title">自动化评测基准 <span class="mono-tag" id="eval-summary">--</span></h2>
+            <button type="button" id="eval-close">收起</button>
+          </div>
+          <div class="eval-grid" id="eval-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">大湾区多式联运夜视导航路网 <span class="mono-tag" id="route-count-tag">11 枢纽 · 67 班次</span></h2>
+          </div>
+          <div class="map-wrap">
+            <div id="map"></div>
+            <div class="map-hud" id="map-hud">
+              <strong id="hud-od">广州南 → 香港西九龙</strong>
+              <span id="hud-stats">求解中…</span>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span class="leg-item"><i class="leg-line" style="background:var(--teal)"></i> 高铁 / 城际</span>
+            <span class="leg-item"><i class="leg-line" style="border-top:3px dashed var(--sky);height:0"></i> 跨境客船</span>
+            <span class="leg-item"><i class="leg-line" style="border-top:3px dotted var(--amber);height:0"></i> 跨境 / 口岸巴士</span>
+            <span class="leg-item"><i class="leg-line" style="background:var(--indigo)"></i> 地铁 / 口岸接驳</span>
+          </div>
+
+          <div class="deck-tabs">
+            <button type="button" class="deck-tab active" data-tab="charts">Pareto 前沿与抗扰动曲线</button>
+            <button type="button" class="deck-tab" data-tab="math">研究二三层架构与公式拆解</button>
+            <button type="button" class="deck-tab" data-tab="inflow">走廊客流预测与运力负载</button>
+          </div>
+
+          <div class="deck-pane" data-pane="charts">
+            <div class="charts-row">
+              <div class="chart-card">
+                <h3>Pareto 前沿分布（耗时 vs 票价）<span class="mono-tag" id="pareto-meta">--</span></h3>
+                <svg id="pareto-svg" class="chart-svg" viewBox="0 0 360 160"></svg>
+              </div>
+              <div class="chart-card">
+                <h3>蒙特卡洛抗扰动曲线（0×–2.5×）<span class="mono-tag amber" id="stress-meta">--</span></h3>
+                <svg id="stress-svg" class="chart-svg" viewBox="0 0 360 160"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-pane" data-pane="math" hidden>
+            <div class="arch-grid" id="math-arch-grid"></div>
+          </div>
+
+          <div class="deck-pane" data-pane="inflow" hidden>
+            <div class="corridor-list" id="corridor-list"></div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-bottom:0">
+          <div class="panel-head">
+            <h2 class="panel-title">Pareto 推荐方案与接驳稳健性 <span class="mono-tag" id="cards-meta">--</span></h2>
+          </div>
+          <div id="cards"></div>
+        </section>
+      </div>
+
+      <!-- Right Floating Glass Telemetry & Agent Panel (Ref 2 Right Column) -->
+      <div style="min-width:0">
+        <div class="hmi-ring-card">
+          <div>
+            <div style="font-size:11px;color:#7dd3fc;font-family:var(--mono);font-weight:600">MONTE CARLO ROBUSTNESS</div>
+            <div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">跨境接驳抗扰动稳健度</div>
+            <div style="font-size:11.5px;color:var(--mut);margin-top:2px">延误强度 <strong id="factorLabel" style="color:#fbbf24">1.0×</strong> · 实时校准最优路径</div>
+          </div>
+          <div class="ring-circle">
+            <div class="ring-inner">100%<small>P90 OK</small></div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Agent 多轮对话调度 <span class="mono-tag">MCP + MAP SYNC</span></h2>
+          </div>
+          <form id="chat-form">
+            <textarea id="question" required>广州南到香港西九龙，08:00出发，预算160元，最早到达</textarea>
+            <div class="btn-row">
+              <button type="button" data-q="预算改为140元">预算 140元</button>
+              <button type="button" data-q="广州南到澳门，08:00出发，预算100元">广州南 → 澳门</button>
+              <button type="button" data-q="深圳到香港西九龙，最早到达">多站澄清</button>
+            </div>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="primary" id="submit" type="submit" style="width:100%">发送给 Agent 并联动地图 →</button>
+            </div>
+          </form>
+          <div class="agent-reply" id="answer">等待指令。发送自然语言需求后，Agent 将自动解析约束、调用 MCP 工具并同步刷新左侧地图与 Pareto 曲线。</div>
+          <div class="trace-box" id="trace-box"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">现场扰动与熔断仿真 <span class="mono-tag amber">DISRUPTION</span></h2>
+          </div>
+          <div class="btn-row" id="disruption-bar">
+            <button type="button" class="disrupt-btn chip-active" data-scn="normal">正常口岸通行</button>
+            <button type="button" class="disrupt-btn" data-scn="rain">暴雨延误 2.0×</button>
+            <button type="button" class="disrupt-btn" data-scn="nobus">停运跨境巴士</button>
+            <button type="button" class="disrupt-btn" data-scn="szp_congestion">深圳湾拥堵 +20m</button>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-bottom:0">
+          <div class="panel-head">
+            <h2 class="panel-title">起终点与约束调参 <span class="mono-tag">LIVE SYNC</span></h2>
+          </div>
+          <div class="grid-4">
+            <div><label>出发站</label><select id="from"></select></div>
+            <div><label>目的站</label><select id="to"></select></div>
+            <div><label>最早出发</label><input type="time" id="depart" value="08:00" /></div>
+            <div><label>预算上限 (¥)</label><input type="number" id="budget" min="0" value="180" placeholder="不限" /></div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;align-items:end">
+            <div>
+              <label>优化偏好</label>
+              <select id="pref">
+                <option value="earliest">最早到达 (Time First)</option>
+                <option value="cheapest">最便宜 (Cost First)</option>
+                <option value="fewest_transfers">最少换乘 (Min Transfers)</option>
+              </select>
+            </div>
+            <div>
+              <label>蒙特卡洛延误强度</label>
+              <input type="range" id="factor" min="0" max="2.5" step="0.5" value="1" style="width:100%" />
+            </div>
+          </div>
+        </section>
       </div>
     </div>
-  </header>
-
-  <main class="layout">
-    <div>
-      <section class="panel" id="eval-panel" hidden>
-        <div class="panel-head">
-          <h2 class="panel-title">自动化评测基准 <span class="mono-tag" id="eval-summary">--</span></h2>
-          <button type="button" id="eval-close">收起</button>
-        </div>
-        <div class="eval-grid" id="eval-grid"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Agent 多轮对话调度 <span class="mono-tag">MCP + AUTO-MAP SYNC</span></h2>
-          <button type="button" id="reset">新会话</button>
-        </div>
-        <form id="chat-form">
-          <textarea id="question" required>广州南到香港西九龙，08:00出发，预算160元，最早到达</textarea>
-          <div class="btn-row">
-            <button type="button" data-q="预算改为140元">追问：预算改为 140 元</button>
-            <button type="button" data-q="广州南到澳门，08:00出发，预算100元">广州南 → 澳门</button>
-            <button type="button" data-q="深圳到香港西九龙，最早到达">同城多站澄清</button>
-          </div>
-          <div class="btn-row" style="margin-top:10px">
-            <button class="primary" id="submit" type="submit">发送给 Agent 并联动地图 →</button>
-          </div>
-        </form>
-        <div class="agent-reply" id="answer">等待指令。发送自然语言需求后，Agent 将自动解析约束、调用 MCP 工具并同步刷新右侧地图与 Pareto 曲线。</div>
-        <div class="trace-box" id="trace-box"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">现场扰动与熔断仿真 <span class="mono-tag amber">FDE DISRUPTION</span></h2>
-        </div>
-        <div class="btn-row" id="disruption-bar">
-          <button type="button" class="disrupt-btn chip-active" data-scn="normal">正常口岸通行</button>
-          <button type="button" class="disrupt-btn" data-scn="rain">暴雨路面延误 2.0×</button>
-          <button type="button" class="disrupt-btn" data-scn="nobus">停运跨境巴士</button>
-          <button type="button" class="disrupt-btn" data-scn="szp_congestion">深圳湾拥堵 +20m</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">起终点与约束调参 <span class="mono-tag">实时联动地图</span></h2>
-        </div>
-        <div class="grid-4">
-          <div><label>出发站</label><select id="from"></select></div>
-          <div><label>目的站</label><select id="to"></select></div>
-          <div><label>最早出发</label><input type="time" id="depart" value="08:00" /></div>
-          <div><label>预算上限 (¥)</label><input type="number" id="budget" min="0" value="180" placeholder="不限" /></div>
-        </div>
-        <div class="grid-2" style="margin-top:10px;align-items:end">
-          <div>
-            <label>优化偏好</label>
-            <select id="pref">
-              <option value="earliest">最早到达 (Time First)</option>
-              <option value="cheapest">最便宜 (Cost First)</option>
-              <option value="fewest_transfers">最少换乘 (Min Transfers)</option>
-            </select>
-          </div>
-          <div>
-            <label>蒙特卡洛延误强度：<strong id="factorLabel" style="color:var(--fg)">1.0×</strong></label>
-            <input type="range" id="factor" min="0" max="2.5" step="0.5" value="1" style="width:100%" />
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div>
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">大湾区多式联运交互路网 <span class="mono-tag" id="route-count-tag">11 枢纽 · 67 班次</span></h2>
-        </div>
-        <div class="map-wrap">
-          <div id="map"></div>
-          <div class="map-hud" id="map-hud">
-            <strong id="hud-od">广州南 → 香港西九龙</strong>
-            <span id="hud-stats">求解中…</span>
-          </div>
-        </div>
-        <div class="map-legend">
-          <span class="leg-item"><i class="leg-line" style="background:var(--teal)"></i> 高铁 / 城际</span>
-          <span class="leg-item"><i class="leg-line" style="border-top:3px dashed var(--sky);height:0"></i> 跨境客船</span>
-          <span class="leg-item"><i class="leg-line" style="border-top:3px dotted var(--amber);height:0"></i> 跨境 / 口岸巴士</span>
-          <span class="leg-item"><i class="leg-line" style="background:var(--indigo)"></i> 地铁 / 口岸接驳</span>
-        </div>
-
-        <div class="deck-tabs">
-          <button type="button" class="deck-tab active" data-tab="charts">Pareto 前沿与抗扰动曲线</button>
-          <button type="button" class="deck-tab" data-tab="math">研究二三层架构与公式拆解</button>
-          <button type="button" class="deck-tab" data-tab="inflow">走廊客流预测与运力负载</button>
-        </div>
-
-        <div class="deck-pane" data-pane="charts">
-          <div class="charts-row">
-            <div class="chart-card">
-              <h3>Pareto 前沿分布（耗时 vs 票价）<span class="mono-tag" id="pareto-meta">--</span></h3>
-              <svg id="pareto-svg" class="chart-svg" viewBox="0 0 360 160"></svg>
-            </div>
-            <div class="chart-card">
-              <h3>蒙特卡洛抗扰动曲线（0×–2.5×）<span class="mono-tag amber" id="stress-meta">--</span></h3>
-              <svg id="stress-svg" class="chart-svg" viewBox="0 0 360 160"></svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="deck-pane" data-pane="math" hidden>
-          <div class="arch-grid" id="math-arch-grid"></div>
-        </div>
-
-        <div class="deck-pane" data-pane="inflow" hidden>
-          <div class="corridor-list" id="corridor-list"></div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Pareto 推荐方案与接驳稳健性 <span class="mono-tag" id="cards-meta">--</span></h2>
-        </div>
-        <div id="cards"></div>
-      </section>
-    </div>
-  </main>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
