@@ -43,6 +43,10 @@ class StressRequest(BaseModel):
     extra_transfer_buffer_min: dict[str, int] = Field(default_factory=dict)
 
 
+class Nl2SqlRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=240)
+
+
 @app.get("/", response_class=HTMLResponse)
 async def home():
     return Path(__file__).with_name("demo.html").read_text(encoding="utf-8")
@@ -82,6 +86,13 @@ async def stress_test(query: StressRequest, request: Request):
         arrive_by=query.arrive_by,
         extra_transfer_buffer_min=query.extra_transfer_buffer_min,
     )
+
+
+@app.post("/nl2sql")
+async def nl2sql(query: Nl2SqlRequest, request: Request):
+    from transit.nl2sql import run_transit_nl2sql
+
+    return run_transit_nl2sql(query.query, request.app.state.timetable)
 
 
 @app.get("/eval")

@@ -276,6 +276,16 @@ class HttpAndMcpAcceptance(unittest.TestCase):
         self.assertEqual(sweep["status"], "ok")
         self.assertGreaterEqual(len(sweep["points"]), 5)
 
+    def test_nl2sql_readonly_and_guardrail(self):
+        r1 = self.client.post("/nl2sql", json={"query": "统计各方式班次数量和最低票价"}).json()
+        self.assertFalse(r1["blocked"])
+        self.assertTrue(r1["sql"].startswith("SELECT "))
+        self.assertGreater(r1["row_count"], 0)
+
+        r2 = self.client.post("/nl2sql", json={"query": "DELETE FROM services;"}).json()
+        self.assertTrue(r2["blocked"])
+        self.assertIn("拦截", r2["safety_reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

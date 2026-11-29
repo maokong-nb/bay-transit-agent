@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bay-transit-agent
+  labels:
+    app: bay-transit-agent
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bay-transit-agent
+  template:
+    metadata:
+      labels:
+        app: bay-transit-agent
+    spec:
+      containers:
+        - name: app
+          image: bay-transit-agent:latest
+          ports:
+            - containerPort: 8001
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bay-transit-agent-svc
+spec:
+  selector:
+    app: bay-transit-agent
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8001
+  type: ClusterIP
