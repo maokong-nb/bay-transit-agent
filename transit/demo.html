@@ -184,6 +184,7 @@
         <span class="pill ok"><span class="dot"></span> <span id="mode-text">连接中…</span></span>
         <span class="pill" id="solver-pill">Solver: -- ms</span>
         <button class="pill pill-btn" id="eval-btn" type="button">在线评测 (/eval)</button>
+        <button class="pill pill-btn" id="export-plan-btn" type="button">导出调度方案 (.json)</button>
         <a class="pill" href="/docs" target="_blank" style="text-decoration:none">API 文档 ↗</a>
       </div>
     </div>
@@ -378,6 +379,18 @@
       `).join("");
     };
     $("eval-close").onclick = () => { $("eval-panel").hidden = true; };
+    $("export-plan-btn").onclick = () => {
+      const payload = {
+        origin: $("from").value, destination: $("to").value, depart_after: $("depart").value,
+        max_fare: $("budget").value || null, preference: $("pref").value,
+        routes: currentRoutes, exported_at: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `bay-transit-dispatch-${$("from").value}-${$("to").value}.json`;
+      a.click();
+    };
 
     document.querySelectorAll(".disrupt-btn").forEach(btn => {
       btn.onclick = () => {

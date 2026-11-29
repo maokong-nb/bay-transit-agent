@@ -257,6 +257,15 @@ class HttpAndMcpAcceptance(unittest.TestCase):
         self.assertEqual(r["tool_calls"], [])
         self.assertIn("示例", r["reply"])
 
+    def test_eval_and_chat_telemetry(self):
+        ev = self.client.get("/eval").json()
+        self.assertEqual(ev["passed"], ev["total"])
+        self.assertEqual(ev["pass_rate"], 1.0)
+        resp = self.chat("广州南到香港西九龙，08:00出发，预算160元，最早到达")
+        self.assertIn("telemetry", resp)
+        self.assertGreaterEqual(resp["telemetry"]["chat_ms"], 0.0)
+        self.assertGreater(resp["telemetry"]["context_tokens_est"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
