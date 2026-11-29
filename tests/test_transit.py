@@ -266,6 +266,16 @@ class HttpAndMcpAcceptance(unittest.TestCase):
         self.assertGreaterEqual(resp["telemetry"]["chat_ms"], 0.0)
         self.assertGreater(resp["telemetry"]["context_tokens_est"], 0)
 
+    def test_stress_test_endpoint(self):
+        plan = self.client.post(
+            "/plan",
+            json={"origin": "广州南", "destination": "香港西九龙", "depart_after": "08:00", "max_fare": 160},
+        ).json()
+        sids = [leg["id"] for leg in plan["routes"][0]["legs"]]
+        sweep = self.client.post("/stress-test", json={"service_ids": sids}).json()
+        self.assertEqual(sweep["status"], "ok")
+        self.assertGreaterEqual(len(sweep["points"]), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
